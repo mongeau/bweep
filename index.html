@@ -223,7 +223,7 @@ details p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;letter-spacing:-.018
 .cd{width:17%;right:-25%;top:-12%;transform-origin:50% 50%}.cans{width:17%;left:-24%;top:-4%;rotate:-13deg}
 .sampler .wrap>p{font-size:clamp(18px,1.65vw,25px);letter-spacing:-.047em;margin:1.2em auto 1.8em}
 .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,23px);max-width:1090px;margin:0 auto}
-.pad{position:relative;display:grid;gap:3px;justify-items:start;text-align:left;padding:10%;background:linear-gradient(205deg,#fff6,transparent 56%),var(--face);color:var(--ink);box-shadow:inset 0px 3px 2px #ffffffe6,inset 1px -4px 6px #1513431c,0 8px 0 var(--edge),0 10px 0 var(--ink),0 17px 10px #13073517;border-radius:clamp(20px,2.4vw,38px);transition:.14s;letter-spacing:-.04em}
+.pad{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;position:relative;display:grid;gap:3px;justify-items:start;text-align:left;padding:10%;background:linear-gradient(205deg,#fff6,transparent 56%),var(--face);color:var(--ink);box-shadow:inset 0px 3px 2px #ffffffe6,inset 1px -4px 6px #1513431c,0 8px 0 var(--edge),0 10px 0 var(--ink),0 17px 10px #13073517;border-radius:clamp(20px,2.4vw,38px);transition:.14s;letter-spacing:-.04em}
 .pad strong{font-size:clamp(22px,2.5vw,37px);letter-spacing:-.064em}.pad small{font:clamp(15px,1.38vw,21px) Dot;margin-top:12%}
 .pad .stamp{width:27%}.pad i{position:absolute;top:12%;right:10%;width:20%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff5}
 .pad .ico{width:58%;height:58%}.pad[aria-pressed=false] .tick,.pad[aria-pressed=true] .loud{display:none}
@@ -802,7 +802,7 @@ body:has(dialog[open]){overflow:hidden}
 // Use the actual point maps from ToyDetails and DetailLights at compile time.
 function setupShop(env){
  'use strict'
- const {reset,preview,media,stopPreview,silence,reduced}=env
+ const {reset,preview,stopPreview,reduced}=env
  const rails=[[[99,211],[81,202],[69,190],[54,184],[45,165],[51,151],[42,133],[32,110],[53,100],[45,84],[57,63],[66,48],[69,32],[84,35],[107,44]],[[222,211],[241,201],[249,185],[272,175],[284,155],[277,139],[264,128],[284,106],[277,93],[267,88],[265,68],[252,57],[235,50],[228,38],[231,27]],[[95,219],[83,209],[70,206],[57,205],[48,210],[42,220],[29,224]],[[222,216],[239,211],[251,198],[269,191],[284,201]],[[106,268],[98,278],[85,280],[73,286],[68,293],[60,293]],[[209,269],[222,277],[230,289],[246,288],[257,280],[262,268],[276,263]],[[42,133],[37,124],[27,117]],[[277,139],[266,146],[259,161],[242,174],[234,190]],[[66,48],[60,41],[50,44]],[[265,68],[271,59],[278,60],[286,67]],[[54,184],[43,191],[28,186]],[[249,185],[265,181],[272,185],[284,180]]]
  const zone=document.querySelector('#shop')
  const cards=[...zone.querySelectorAll('.novelty')],compact=matchMedia('(max-width:740px)')
@@ -954,7 +954,7 @@ function setupShop(env){
      if(ready){sessions[i].button.tabIndex=away?-1:0;card.setAttribute('aria-hidden',String(away))}
    }
  }
- function dismiss(){if(active){active.stop();active=null;silence()}else stopPreview()}
+ function dismiss(){active?.stop();stopPreview()}
  function select(i){
     // The first tap can beat the viewport observer, e.g. after a deep link.
     load()
@@ -976,7 +976,6 @@ function setupShop(env){
          env.picture(spec.src.slice(7)).then(clean=>img=clean).catch(()=>{img.src=art.querySelector('image').getAttribute('href')})
        }else img.src=art.querySelector('image').getAttribute('href')
      }
-     media(spec.id)
      const layer=document.createElement('canvas')
      layer.setAttribute('aria-hidden','true')
      layer.width=layer.height=800;node.append(layer)
@@ -1021,53 +1020,37 @@ function setupShop(env){
         if(!p)return
         aim=Math.atan2(p.y-229.9,p.x-159.75)
      }
-     function begin(play=true){
+     function begin(){
         if(card.classList.contains('is-away')||held)return
         dismiss();reset()
         held=true;start=performance.now();prior=-Infinity;release=0
+        preview(spec.id)
         toy.state('press');card.classList.add('played');active=session
         // Paint in the gesture. AudioContext startup can block the first callback.
         show(start)
-        if(play)preview(spec.id)
         // Start the visible timeline after synchronous browser setup.
         start=performance.now()
      }
      const session={stop,button,lift}
      sessions.push(session)
-     let touch,armed
+     let glass=false
      button.onpointerdown=e=>{
-        if(e.button!==0||!e.isPrimary)return
-        skipClick=false;touch=null;target(e)
-        armed=e.pointerType==='touch'?[e.clientX,e.clientY]:null
+        if(e.button!==0||!e.isPrimary||card.classList.contains('is-away'))return
+        skipClick=false;target(e)
+        glass=false
         if(e.pointerType==='touch'&&compact.matches){
           const p=toy.point(e),k=spec.keys[0]
-          if(!p)return
-          // Let a swipe start on the glass. A physical key reacts immediately.
-          if(Math.abs(p.x/320-k.x)>.59*k.w||Math.abs(p.y/320-k.y)>.66*k.h){touch=e.pointerId;return}
+          // The glass also responds on contact. A sideways drag from it
+          // can still turn the carousel. A key drag steers the lightning.
+          glass=p&&(Math.abs(p.x/320-k.x)>.59*k.w||Math.abs(p.y/320-k.y)>.66*k.h)
         }
-        begin(!armed);token=e.pointerId
+        begin();token=e.pointerId
         try{button.setPointerCapture(e.pointerId)}catch{}
      }
-     // iPhone grants media playback in touchend. Pointerdown starts travel
-     // immediately. Consume one tap even when Safari omits its synthetic click.
-     function activate(){
-       if(!armed||skipClick||card.classList.contains('is-away'))return
-       armed=null
-       if(touch!=null){touch=null;begin(false);lift()}
-       preview(spec.id)
-     }
-     button.addEventListener('touchend',e=>{
-       const b=e.changedTouches[0]
-       if(!armed||!b)return
-       if(e.touches.length||Math.hypot(armed[0]-b.clientX,armed[1]-b.clientY)>16){
-         armed=null;touch=null;return
-       }
-       activate()
-     },{passive:true})
-     button.addEventListener('touchcancel',()=>{armed=touch=null})
      button.onpointermove=e=>{if(token===e.pointerId)target(e)}
      button.onpointerup=e=>{if(token===e.pointerId)lift()}
-     button.onlostpointercapture=button.onpointercancel=e=>{if(token===e.pointerId)lift()}
+     button.onlostpointercapture=e=>{if(token===e.pointerId)lift()}
+     button.onpointercancel=e=>{if(token===e.pointerId)dismiss()}
      button.onkeydown=e=>{
        if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)begin()}
        else if(compact.matches&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(i+(e.key==='ArrowLeft'?-1:1));sessions[chosen].button.focus({preventScroll:true})}
@@ -1076,25 +1059,24 @@ function setupShop(env){
      button.onblur=lift
      button.oncontextmenu=e=>e.preventDefault()
      button.onclick=e=>{
-       if(armed)activate()
-       else if(!skipClick&&e.detail===0){begin();lift()}
-       skipClick=false;touch=null
+       if(!skipClick&&e.detail===0){begin();lift()}
+       skipClick=false
      }
      card.onclick=()=>{if(card.classList.contains('is-away')&&!skipClick)select(i);skipClick=false}
      let swiping
      card.addEventListener('pointerdown',e=>{
        skipClick=false;swiping=null
-       if(compact.matches&&e.isPrimary&&!held)swiping=[e.clientX,e.clientY,e.pointerId]
+       if(compact.matches&&e.isPrimary&&(!held||glass))swiping=[e.clientX,e.clientY,e.pointerId]
      })
      card.addEventListener('pointerup',e=>{
        if(!swiping||swiping[2]!==e.pointerId)return
        const dx=e.clientX-swiping[0],dy=e.clientY-swiping[1]
        swiping=null
        if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){
-         skipClick=true;armed=touch=null;select(chosen+(dx<0?1:-1))
+         skipClick=true;select(chosen+(dx<0?1:-1))
        }
      })
-     card.onpointercancel=()=>{swiping=null;armed=touch=null}
+     card.onpointercancel=()=>{swiping=null}
    }
    place()
  }
@@ -1302,14 +1284,22 @@ toy.button.setAttribute('aria-describedby','mic')
 toy.button.setAttribute('aria-label','Play the sample conversation with Mia')
 const PadButtons=all('[data-pad]'),lib=new Map(),active=new Set()
 let ac, soundEpoch=0
-function warm(){
- if(!sound)return
+function prepareClock(){
+ if(!sound||document.hidden)return
  try{
-   ac??=new (window.AudioContext||window.webkitAudioContext)()
-   if(ac.state!=='running')ac.resume().catch(()=>{})
- }catch{}
+   if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
+ }catch{ac=null}
+}
+// Initializing the output can block for a noticeable part of a short chirp.
+// Allocate off the input path. Creating the clock never starts a source.
+if('requestIdleCallback' in window)requestIdleCallback(prepareClock,{timeout:350})
+else setTimeout(prepareClock,0)
+function warm(){
+ prepareClock()
+ if(ac&&ac.state!=='running')ac.resume().catch(()=>{})
 }
 function sample(key){
+ if(clips.has(key))return clips.get(key)
  if(!lib.has(key)){
    const file='audio/'+key+(/^(sam|mia)$/.test(key)?'.mp3':'.wav')
    const url=src(file)
@@ -1320,17 +1310,21 @@ function sample(key){
 }
 // A touch on iOS can create an audio context well before its clock starts.
 // Retry only inside a real gesture, and never queue a stack of sounds at t=0.
-function resumeInsideGesture(){
- if(ac&&sound&&ac.state!=='running')warm()
+function resumeInsideGesture(e){
+ if(!sound||document.hidden||ac?.state==='running')return
+ // A prior genuine tap can prime WebKit even if it was just navigation.
+ // No audio is played, and synthetic events cannot unlock a context.
+ if(e.isTrusted&&(playing||active.size||e.type==='touchend'||navigator.userActivation?.isActive))warm()
 }
-for(const event of ['pointerup','touchend','click']){
+for(const event of ['touchstart','pointerup','touchend','click']){
  document.addEventListener(event,resumeInsideGesture,{capture:true,passive:true})
 }
-async function cue(key,gain=.8,budget=900,commit){
+async function cue(key,gain=.8,budget=900){
  if(!sound)return
  const stamp=soundEpoch
+ output()
  warm()
- if(!ac)return
+ if(!ac){idle();return}
  let handle,changed
  const ready=ac.state==='running'?true:new Promise(resolve=>{
    changed=()=>{if(ac.state==='running')resolve(true)}
@@ -1341,87 +1335,102 @@ async function cue(key,gain=.8,budget=900,commit){
  const [,buf]=await Promise.race([Promise.all([ready,sample(key)]),limit])
  clearTimeout(handle)
  if(changed)ac.removeEventListener('statechange',changed)
- if(!buf||stamp!==soundEpoch||!sound||ac.state!=='running')return
- const v=ac.createBufferSource()
- if(commit&&!commit(v))return
- const g=ac.createGain()
- g.gain.value=gain;v.buffer=buf;v.connect(g);g.connect(ac.destination)
- v.onended=()=>{active.delete(v);v.disconnect();g.disconnect()}
- active.add(v);v.start()
+ if(!buf||stamp!==soundEpoch||!sound||ac.state!=='running'){idle();return}
+ return startBuffer(buf,gain)
+}
+// Build the short sounds before the first gesture. The kit contains mono
+// PCM16 WAVs (some have LIST metadata). No fetch, decoder or timer on press.
+const clips=new Map()
+function prepareClip(id){
+ const url=src('audio/'+id+'.wav')
+ const raw=atob(url.slice(url.indexOf(',')+1))
+ const bytes=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+ const view=new DataView(bytes.buffer)
+ const rate=view.getUint32(24,true)
+ for(let n=12;n+8<=bytes.length;){
+   const size=view.getUint32(n+4,true)
+   if(raw.startsWith('data',n)){
+     const buffer=new AudioBuffer({numberOfChannels:1,length:size/2,sampleRate:rate})
+     const channel=buffer.getChannelData(0)
+     for(let i=0;i<channel.length;i++)channel[i]=view.getInt16(n+8+i*2,true)/32768
+     clips.set(id,buffer)
+     return
+   }
+   n+=8+size+(size&1)
+ }
+}
+for(const id of [...PadButtons.map(el=>el.dataset.pad+'-ready'),...BweepToy.samples.map(s=>s.id)]){
+ try{prepareClip(id)}catch{} // Older browsers can still use native media.
+}
+let sessionReset,ownsCategory=false
+function output(){
+ // On iPhone these are user-requested previews, including with the ringer off.
+ // Never change audio category on load, while muted, or just to prime the clock.
+ clearTimeout(sessionReset)
+ try{
+   if(navigator.audioSession?.type==='auto'){
+     navigator.audioSession.type='playback'
+     ownsCategory=true
+   }
+ }catch{}
+}
+function idle(){
+ clearTimeout(sessionReset)
+ sessionReset=setTimeout(()=>{
+   if(ownsCategory&&!active.size&&!playing&&!theater.open){
+     try{if(navigator.audioSession?.type==='playback')navigator.audioSession.type='auto'}catch{}
+     ownsCategory=false
+   }
+ },1000)
+}
+function startBuffer(buffer,gain,measure=false){
+ const v=ac.createBufferSource(),g=ac.createGain()
+ v.buffer=buffer;g.gain.value=gain
+ v.connect(g);g.connect(ac.destination)
+ v.onended=()=>{active.delete(v);v.disconnect();g.disconnect();idle()}
+ v.start()
+ active.add(v)
+ if(measure&&watchPress)try{watchPress(g,v)}catch{} // A probe must never trigger fallback.
  return v
 }
-// The three shop clips are complete media files. Start one synchronously inside
-// the activation event. This path has no AudioContext or decode deadline.
-const previews=new Map()
-let playing=null,stallTimer,shopBuffer=null
-function media(id){
- if(!previews.has(id)){
-   const audio=new Audio()
-   audio.preload='auto'
-   audio.src=src('audio/'+id+'.wav')
-   previews.set(id,audio)
- }
- return previews.get(id)
-}
-function stopPreview(){
- // A late buffer can outlive the animation. It still belongs to this card.
- if(shopBuffer){
-   const v=shopBuffer
-   shopBuffer=null
-   active.delete(v)
-   v.stop()
- }
- if(!playing)return
- const audio=playing
+let playing=null,shopVoice=false
+function stopPreview(shopOnly=false){
+ if(!playing||(shopOnly&&!shopVoice))return
+ const last=playing
  playing=null
- clearTimeout(stallTimer)
- audio.onended=audio.onplaying=null
- audio.pause()
+ if(last instanceof HTMLAudioElement)last.pause()
+ else{active.delete(last);last.stop()}
+ idle()
 }
-function claimBuffer(v){
- stopPreview()
- shopBuffer=v
- v.addEventListener('ended',()=>{if(shopBuffer===v)shopBuffer=null},{once:true})
- return true
-}
+// Queue exactly one source, even on a suspended clock. A browser that requires
+// user activation can resume this SAME source. Never schedule another on lift.
 function preview(id){
  if(!sound||document.hidden)return
  stopPreview()
- const epoch=soundEpoch
- let a,started=false,preparing=false
- // A media element can wait at zero with its play promise still pending.
- // Keep it eligible to win until the alternate buffer can actually start.
- function pending(){
-   return epoch===soundEpoch&&sound&&!document.hidden&&!started&&playing===a&&a.currentTime===0
+ output()
+ const clip=clips.get(id)
+ let v
+ if(clip){
+   warm()
+   if(ac)try{
+     // Deep End peaks at .113, compared with .294 and .299 for the other toys.
+     v=startBuffer(clip,id==='skin_113'?2.5:1,true)
+   }catch{}
  }
- function fallback(){
-   if(preparing||!pending())return
-   preparing=true
-   cue(id,1,2500,v=>pending()&&claimBuffer(v))
+ if(!v){
+   v=new Audio(src('audio/'+id+'.wav'))
+   v.play().catch(()=>{if(playing===v)stopPreview()})
  }
- try{
-   // Never seek an ended WebKit element to replay a short clip.
-   a=media(id)
-   previews.delete(id)
-   playing=a
-   a.onplaying=()=>{started=true;clearTimeout(stallTimer)}
-   a.onended=()=>{
-     if(playing===a){playing=null;clearTimeout(stallTimer)}
-     media(id) // Keep at most one spare per sound.
-   }
-   if(a.error)a.load()
-   stallTimer=setTimeout(fallback,420)
-   a.play()?.catch(fallback)
- }catch{
-   if(a)fallback()
-   else cue(id,1,2500,claimBuffer)
- }
+ playing=v
+ shopVoice=id.startsWith('skin_')
+ v.addEventListener('ended',()=>{if(playing===v){playing=null;idle()}},{once:true})
 }
 function silence(){
  stopPreview()
  ++soundEpoch
  for(const s of active)try{s.stop()}catch{}
- active.clear()
+ active.clear();idle()
 }
 function audible(value){
  sound=value
@@ -1433,7 +1442,7 @@ function audible(value){
  $('#unmute').hidden=value
  if(!value){spoken=false;silence()}
 }
-function toggleSound(){audible(!sound);if(sound)cue(chirp+'-ready')}
+function toggleSound(){audible(!sound);if(sound)preview(chirp+'-ready')}
 for(const control of [volume,shopSound]){
  // WebKit can swallow a synthetic click if a caption changes between down and
  // up. Commit a stationary touch on lift and suppress its compatibility click.
@@ -1451,7 +1460,7 @@ for(const control of [volume,shopSound]){
  },{passive:false})
  control.onclick=toggleSound
 }
-$('#unmute').onclick=()=>{audible(true);cue(chirp+'-ready');$('.pad[aria-pressed=true]').focus({preventScroll:true})}
+$('#unmute').onclick=()=>{audible(true);preview(chirp+'-ready');$('.pad[aria-pressed=true]').focus({preventScroll:true})}
 function bounce(el,scale=1.12){
  move(el,[{scale:1},{scale,offset:.36},{scale:.98,offset:.76},{scale:1}],{duration:390,easing:'ease-out'})
 }
@@ -1598,15 +1607,44 @@ for(const step of how){
    bounce($('.bubble'))
  }
 }
-for(const pad of PadButtons)pad.onclick=()=>{
+function hitPad(pad){
  reset()
  chirp=pad.dataset.pad
  PadButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===pad)))
- cue(chirp+'-ready')
+ preview(chirp+'-ready')
  pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),140)
  $('#now-playing').textContent=pad.querySelector('strong').textContent+(sound?' selected':' selected. Sound off.')
  bounce(pad.querySelector('.stamp'),1.27)
  move($('.cd'),[{rotate:'0deg'},{rotate:'360deg'}],{duration:940,easing:'cubic-bezier(.19,.78,.16,1)'})
+}
+for(const pad of PadButtons){
+ // Give immediate feedback, but a vertical scroll is not a selection.
+ let pending
+ pad.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return
+   const before=chirp,label=$('#now-playing').textContent
+   hitPad(pad)
+   pending={id:e.pointerId,before,label,voice:playing}
+ }
+ pad.onpointercancel=e=>{
+   if(pending?.id!==e.pointerId)return
+   const {voice,before,label}=pending
+   pending=null
+   if(voice&&voice===playing)stopPreview()
+   if(chirp!==pad.dataset.pad)return
+   chirp=before
+   PadButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pad===before)))
+   $('#now-playing').textContent=label
+   pad.classList.remove('hit')
+ }
+ pad.onpointerup=e=>{if(pending?.id===e.pointerId)pending=null}
+ pad.oncontextmenu=e=>e.preventDefault()
+ pad.onkeydown=e=>{
+   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)hitPad(pad)}
+ }
+ // Keyboard/assistive activation may only send a click. A pointer click
+ // already sounded on the down edge.
+ pad.onclick=e=>{if(e.detail===0)hitPad(pad)}
 }
 for(const d of [theater,card])d.addEventListener('click',e=>{
  if(e.target!==d)return
@@ -1627,7 +1665,7 @@ $('.film').onclick=event=>{
  player.play().catch(()=>{if(player.error)theater.querySelector('p').hidden=false})
 }
 player.onerror=()=>{if(theater.open)theater.querySelector('p').hidden=false}
-theater.onclose=()=>{player.pause();player.currentTime=0}
+theater.onclose=()=>{player.pause();player.currentTime=0;idle()}
 const mine=$('#mine'),theirs=$('#theirs'),postcard=$('#postcard'),save=$('#save')
 for(const select of [mine,theirs]){
  skins.forEach((s,i)=>select.add(new Option(s.name,String(i))))
@@ -1653,7 +1691,7 @@ async function picture(url){
  }
  return pictures.get(url)
 }
-setupShop({reset,preview,media,stopPreview,silence,reduced,picture})
+setupShop({reset,preview,stopPreview:()=>stopPreview(true),reduced,picture})
 const share=$('#share')
 const publishedPage=document.querySelector('link[rel=canonical]')?.href
 const cardName=()=> 'bweep-'+[mine,theirs].map(el=>skins[+el.value].name.replaceAll(' ','-')).join('-and-')+'.png'
@@ -1738,6 +1776,67 @@ save.onclick=()=>{
  document.body.append(a);a.click();a.remove()
  $('#saved').textContent='Save the picture, then send it your way.'
 }
+// Optional on-device audio timing. A fragment never leaves the browser.
+// No microphone, storage, network requests or extra audio path in normal use.
+function checkPress(){
+ const names=['soft','bits','pearl','skip','deep-end','gumball','high-voltage']
+ const test=names.findIndex(n=>location.hash==='#press-check-'+n)
+ if(test<0&&location.hash!=='#press-check')return
+ const badge=document.createElement('output')
+ badge.id='press-meter'
+ badge.style.cssText='position:fixed;bottom:calc(9px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:95%;z-index:10000;pointer-events:none;background:var(--navy);color:var(--acid);border:1px solid;border-radius:14px;padding:7px 12px;font:15px/1.25 Dot,monospace;text-align:center;white-space:pre-line'
+ badge.textContent='v3 · Hold a chirp or surprise'
+ document.body.append(badge)
+ if(test>=0)addEventListener('load',()=>{
+   if(test===4)$('#back-toy').click()
+   if(test===6)$('#next-toy').click()
+   const el=test<4?PadButtons[test]:$('#shop')
+   el.scrollIntoView({block:'center',behavior:'instant'})
+ },{once:true})
+ let row,sequence=0
+ const render=()=>{
+   const {name,signal,lift,start,state}=row
+   badge.textContent='v3 · '+sequence+' · '+name+' · '+state+'\nStart '+(start??'…')+' · Signal '+(signal??'…')+' · Lift '+(lift??'…')+' ms'
+ }
+ document.addEventListener('pointerdown',e=>{
+   const button=e.target.closest?.('[data-pad],.novelty .bwt-button')
+   if(!button||!e.isPrimary||e.button!==0)return
+   sequence++
+   row={time:performance.now(),pointer:e.pointerId,state:sound?'Ready':'Muted',
+        name:(button.querySelector('strong')||button.closest('.novelty').querySelector('span')).textContent}
+   render()
+ },true)
+ for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{
+   if(row?.pointer!==e.pointerId||row.lift!=null)return
+   row.lift=Math.round(performance.now()-row.time)
+   if(type==='pointercancel')row.state='Cancelled'
+   render()
+ },true)
+ return (g,v)=>{
+   if(!row||row.lift!=null||!sound)return
+   const item=row,elapsed=()=>Math.round(performance.now()-item.time)
+   item.start=elapsed()
+   item.state=ac.state==='running'?'Running':'Waiting'
+   render()
+   const meter=ac.createAnalyser()
+   meter.fftSize=4096
+   const data=new Float32Array(meter.fftSize)
+   g.connect(meter)
+   let timer
+   function read(){
+     if(row!==item||item.signal!=null)return
+     meter.getFloatTimeDomainData(data)
+     if(data.some(x=>Math.abs(x)>.005)){
+       item.signal=elapsed()
+       item.state='Signal'
+       render()
+     }else if(elapsed()<5000)timer=setTimeout(read,7)
+   }
+   v.addEventListener('ended',()=>clearTimeout(timer),{once:true})
+   read()
+ }
+}
+const watchPress=checkPress()
 document.documentElement.classList.add('enhanced')
 })();
 </script>
