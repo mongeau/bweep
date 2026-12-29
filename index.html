@@ -451,6 +451,11 @@ body:has(dialog[open]){overflow:hidden}
  #card .stationery{margin:5px 0}
  #card .card-actions{margin:6px 0 9px}
 }
+
+/* Reuse the supporting line without moving the toy or its controls. */
+.sound-retry{color:var(--blue);font:inherit;font-weight:800;letter-spacing:-.02em;text-underline-offset:.2em;text-decoration:underline;padding:12px 16px;margin:-12px 0}
+.demo-note:has(.sound-retry) #mic,.after-pads:has(.sound-retry) .try-again,.shop-copy:has(.sound-retry)>span{display:none}
+#shop .sound-retry{color:var(--acid)}
 </style>
 </head>
 <body>
@@ -700,10 +705,15 @@ body:has(dialog[open]){overflow:hidden}
       fitName();
     }
 
-    function state(value) {
+    function state(value, pressLabel = 'Talk now') {
       mode = value === 'press' || value === 'reply' ? value : 'idle';
       root.dataset.state = mode;
-      cue.textContent = mode === 'press' ? 'Talk now' : mode === 'reply' ? 'is talking' : 'Hold to talk';
+      cue.textContent = mode === 'press' ? pressLabel : mode === 'reply' ? 'is talking' : 'Hold to talk';
+      cue.setAttribute('font-size', '80');
+      if (mode === 'press' && pressLabel.length > 12) {
+        const length = cue.getComputedTextLength();
+        if (length > 685) cue.setAttribute('font-size', String(80 * 685 / length));
+      }
       button.setAttribute('aria-pressed', String(mode === 'press'));
       caps.querySelectorAll('.bwt-cap').forEach((cap, i) => {
         cap.classList.toggle('bwt-held', mode === 'press' && i === selected);
@@ -1314,12 +1324,15 @@ function resumeInsideGesture(e){
  if(!sound||document.hidden||ac?.state==='running')return
  // A prior genuine tap can prime WebKit even if it was just navigation.
  // No audio is played, and synthetic events cannot unlock a context.
- if(e.isTrusted&&(playing||active.size||e.type==='touchend'||navigator.userActivation?.isActive))warm()
+ if(e.isTrusted&&(firstHold||playing||active.size||e.type==='touchend'||navigator.userActivation?.isActive))warm()
 }
 for(const event of ['touchstart','pointerup','touchend','click']){
  document.addEventListener(event,resumeInsideGesture,{capture:true,passive:true})
 }
-async function cue(key,gain=.8,budget=900){
+// One demo can be in flight. A fresh touch may not unlock Safari until lift.
+// Start the failure timeout on lift in that case. Never delay a running clock.
+let firstHold=null
+async function cue(key,gain=.8,budget=900,opening=false){
  if(!sound)return
  const stamp=soundEpoch
  output()
@@ -1331,8 +1344,15 @@ async function cue(key,gain=.8,budget=900){
    ac.addEventListener('statechange',changed)
    changed()
  })
- const limit=new Promise(resolve=>{handle=setTimeout(()=>resolve([]),budget)})
+ let gate
+ const limit=new Promise(resolve=>{
+   const expire=()=>{handle=setTimeout(()=>resolve([]),budget)}
+   if(opening&&down&&ac.state!=='running'){
+     gate=firstHold={lift:expire,cancel:()=>resolve([])}
+   }else expire()
+ })
  const [,buf]=await Promise.race([Promise.all([ready,sample(key)]),limit])
+ if(gate===firstHold)firstHold=null
  clearTimeout(handle)
  if(changed)ac.removeEventListener('statechange',changed)
  if(!buf||stamp!==soundEpoch||!sound||ac.state!=='running'){idle();return}
@@ -1395,12 +1415,17 @@ function startBuffer(buffer,gain,measure=false){
  return v
 }
 let playing=null,shopVoice=false
+const replay=document.createElement('button')
+replay.type='button'
+replay.className='sound-retry'
+replay.textContent='Tap for sound'
 function stopPreview(shopOnly=false){
+ if(!shopOnly||replay.closest('#shop'))replay.remove()
  if(!playing||(shopOnly&&!shopVoice))return
  const last=playing
  playing=null
  if(last instanceof HTMLAudioElement)last.pause()
- else{active.delete(last);last.stop()}
+ else{active.delete(last);last.stop();last.disconnect()}
  idle()
 }
 // Queue exactly one source, even on a suspended clock. A browser that requires
@@ -1427,6 +1452,7 @@ function preview(id){
  v.addEventListener('ended',()=>{if(playing===v){playing=null;idle()}},{once:true})
 }
 function silence(){
+ firstHold?.cancel();firstHold=null
  stopPreview()
  ++soundEpoch
  for(const s of active)try{s.stop()}catch{}
@@ -1480,6 +1506,7 @@ function reset({preserveCap=false}={}){
 function release(){
  if(phase!=='speak')return
  down=false
+ if(firstHold){firstHold.lift();firstHold=null}
  if(!wait)return
  phase='pause';toy.state('idle')
  if(spoken)cue(chirp+'-release',.6,190)
@@ -1497,18 +1524,26 @@ function release(){
  },650)
 }
 async function press(){
- if(phase==='speak'||card.open||theater.open)return
+ if((phase==='speak'&&!replay.isConnected)||card.open||theater.open)return
  // The cap was selected in pointerdown capture. Clearing it here moves key one instead.
  reset({preserveCap:true});phase='speak';down=true
  $('#mic').classList.remove('sr');$('.prompt').hidden=true
  cabinet.classList.add('playing','tried');toy.state('press')
  const current=turn
- const first=cue(chirp+'-ready',.8,1600)
+ const first=cue(chirp+'-ready',.8,1600,true)
+ let prompted=false
+ if(firstHold)later(()=>{
+   if(firstHold&&down&&ac.state!=='running'){
+     prompted=true
+     toy.state('press','Let go to listen')
+   }
+ },260)
  if(ac&&sound){sample('sam');sample('mia')}
  const ready=await first
  // Ignore delayed audio after a new selection, page hide or modal. If a browser
  // denies sound, the exchange is still complete in captions.
  if(phase!=='speak'||turn!==current)return
+ if(prompted)toy.state('press',down?'Talk now':ready?'Playing':'Mic off')
  spoken=!!ready&&sound
  const gap=Math.max(245,(ready?.buffer.duration||0)*1000+95)
  later(()=>{say('“Hey. Wanna come over?”');if(spoken)cue('sam',.8,240)},gap)
@@ -1516,6 +1551,53 @@ async function press(){
  later(()=>{if(down)release()},6600)
 }
 const key=toy.button
+// On a fresh touch visit a tap is reliable. A long hold may never be
+// recognized as activation, even after lift. The app instructions stay intact.
+const coldTouch=()=>navigator.userActivation?.hasBeenActive===false
+if(coldTouch()&&matchMedia('(pointer:coarse)').matches){
+ $('#bweeper .bwt-cue').textContent='Tap to play'
+}
+let checkBlocked
+document.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&checkBlocked)checkBlocked()
+},true)
+document.addEventListener('pointerup',e=>{
+ if(e.isPrimary&&e.pointerType==='touch')watchForBlocked(e.target.closest?.('.bwt-button,[data-pad]'))
+},true)
+function watchForBlocked(button){
+ if(!button||!sound||ac?.state!=='suspended')return
+ const hero=button===key
+ if(hero ? (phase!=='speak'||spoken) : !playing)return
+ const voice=playing,request=turn
+ // Allow the trusted click that follows touchend to resume the same clock.
+ // Drop a rejected request before another gesture can wake stale audio.
+ const check=()=>{
+   if(checkBlocked!==check)return
+   checkBlocked=null
+   if(request!==turn||voice!==playing||!sound||ac?.state!=='suspended')return
+   if(hero){
+     // A rejected long first touch should wait for a real tap. If the
+     // browser already granted a tap, preserve the caption-only fallback.
+     if(coldTouch()){
+       reset()
+       $('#bweeper .bwt-cue').textContent='Tap to play'
+     }else silence()
+     $('.demo-note').append(replay)
+   }else{
+     stopPreview()
+     $(button.matches('[data-pad]')?'.after-pads':'.shop-copy').append(replay)
+   }
+   replay.onclick=()=>{
+     if(!sound)return
+     // A retry can arrive while the silent captions are still playing.
+     if(hero){press();release()}
+     else button.click()
+     watchForBlocked(button)
+   }
+ }
+ checkBlocked=check
+ setTimeout(check,coldTouch()?280:900)
+}
 key.addEventListener('pointerdown',e=>{
  if(e.button!==0||!e.isPrimary||phase==='speak')return
  press();captured=e.pointerId
@@ -1785,7 +1867,7 @@ function checkPress(){
  const badge=document.createElement('output')
  badge.id='press-meter'
  badge.style.cssText='position:fixed;bottom:calc(9px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:95%;z-index:10000;pointer-events:none;background:var(--navy);color:var(--acid);border:1px solid;border-radius:14px;padding:7px 12px;font:15px/1.25 Dot,monospace;text-align:center;white-space:pre-line'
- badge.textContent='v3 · Hold a chirp or surprise'
+ badge.textContent='v4 · Hold a chirp or surprise'
  document.body.append(badge)
  if(test>=0)addEventListener('load',()=>{
    if(test===4)$('#back-toy').click()
@@ -1796,7 +1878,7 @@ function checkPress(){
  let row,sequence=0
  const render=()=>{
    const {name,signal,lift,start,state}=row
-   badge.textContent='v3 · '+sequence+' · '+name+' · '+state+'\nStart '+(start??'…')+' · Signal '+(signal??'…')+' · Lift '+(lift??'…')+' ms'
+   badge.textContent='v4 · '+sequence+' · '+name+' · '+state+'\nStart '+(start??'…')+' · Signal '+(signal??'…')+' · Lift '+(lift??'…')+' ms'
  }
  document.addEventListener('pointerdown',e=>{
    const button=e.target.closest?.('[data-pad],.novelty .bwt-button')
