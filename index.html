@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>bweep · Your new walkie-talkie</title>
-<meta name="description" content="A colorful, private walkie-talkie for Apple Watch and iPhone. Pick a Bweeper, try the button, and hear the chirps.">
+<meta name="description" content="A walkie-talkie for your people, on Apple Watch and iPhone. Hold to talk, Buzz a friend or leave a voice note. Try a Bweeper with your mic off.">
 <meta name="theme-color" content="#fff9e8">
 <link rel="canonical" href="https://bweep.app/">
 <meta property="og:type" content="website">
@@ -322,7 +322,7 @@ body:has(dialog[open]){overflow:hidden}
  .try-again{font-size:16px}
  .faq{padding-block:42px 53px;gap:24px}.faq br{display:none}.answers{width:100%}
  .faq summary{font-size:clamp(18px,4.7vw,23px)}
- .end .btn{margin:30px auto 18px}.end p{font-size:16px;max-width:22ch}
+ .end .btn{margin:30px auto 18px}.end p{font-size:16px;max-width:28ch;text-wrap:balance}
  .signature{font-size:14px;gap:13px;padding-block:19px}.signature .brand{width:93px}
  .pairs select{font-size:16px;padding-left:8px}.pairs{gap:8px}#card{padding:22px 15px}#card h2{font-size:29px}.close{height:36px;width:36px;right:10px;top:10px}#card p{font-size:16px}
 }
@@ -338,6 +338,7 @@ body:has(dialog[open]){overflow:hidden}
 #shop .tag{color:#99f9fc;margin:0 auto 1.23em;justify-content:center}
 #shop h2{transform:rotate(-2.6deg) skew(-5deg);text-shadow:0 .058em #050726;font-size:clamp(46px,6.12vw,92px)}
 #shop em{color:var(--acid)}
+#shop .shop-detail{max-width:46ch;margin:clamp(20px,2.3vw,36px) auto 0;font-size:clamp(16px,1.32vw,21px);line-height:1.36;text-wrap:balance;letter-spacing:-.024em}
 .shelf{margin:clamp(36px,4.5vw,72px) auto clamp(38px,4.6vw,70px);display:grid;grid-template-columns:repeat(3,1fr);gap:min(3vw,44px);max-width:1190px;position:relative}
 .novelty{display:flex;align-items:center;flex-direction:column;position:relative;--angle:-8deg;--glow:#29ebff}
 .novelty:nth-child(2){--angle:2deg;--glow:#ff4384}
@@ -445,7 +446,7 @@ body:has(dialog[open]){overflow:hidden}
 .folded img{position:absolute;left:34%;top:42%;width:32%;z-index:2;transform:rotate(13deg)}
 .end:has(.make:hover) .folded{transform:translate(8%,-18%) rotate(3deg)}
 .end .wrap{position:relative}
-@media(max-width:760px){.folded{display:none}}
+@media(max-width:760px){.folded{left:-4%;top:59%;width:min(17vw,94px);font-size:2.62vw}.folded span{font-size:1em}}
 @media(max-height:720px){#card{padding-block:13px}#card h2{font-size:26px}#postcard{width:min(100%,max(192px,41dvh));margin:9px auto}#card .card-actions .btn{height:42px}.stationery{margin-bottom:8px}#card .close{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.folded{transition:none}}
 @media(max-width:369px){.stationery input{font-size:20px}.stationery button{width:35px}.stationery{gap:4px}}
@@ -463,6 +464,141 @@ body:has(dialog[open]){overflow:hidden}
 .sound-retry{color:var(--blue);font:inherit;font-weight:800;letter-spacing:-.02em;text-underline-offset:.2em;text-decoration:underline;padding:12px 16px;margin:-12px 0}
 .demo-note:has(.sound-retry) #mic,.after-pads:has(.sound-retry) .try-again,.shop-copy:has(.sound-retry)>span{display:none}
 #shop .sound-retry{color:var(--acid)}
+
+/* Home has two physical controls. An answering hand belongs to the other side. */
+@media(min-width:741px) and (max-width:1090px){.nav nav a[href="#home"]{display:none}}
+@media(min-width:1091px) and (max-width:1260px){.nav nav{padding-left:0;gap:20px}}
+#home{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 28% 30%,#fffef8,transparent 58%),linear-gradient(145deg,#fff9e8,#ffefc6)}
+#home:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#39174533 .85px,transparent 1.15px) 0 0/5px 5px;mask-image:radial-gradient(ellipse 38% 59% at 77% 47%,black,transparent)}
+#home:after{content:"";position:absolute;inset:auto 0 0;height:12px;background:radial-gradient(circle at 7px 13px,var(--paper) 7px,transparent 7.5px) 0 0/16px 14px}
+.home-spread{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;padding-block:clamp(60px,6.3vw,108px)}
+.home-lockup{display:flex;align-items:center;font:clamp(16px,1.4vw,22px)/1 Dot;color:var(--blue);letter-spacing:-.02em}
+.home-lockup img{width:5.5em;transform:rotate(-3deg)}
+.home-lockup span{display:block;transform:rotate(6deg);font-size:1.22em;padding:.12em .26em .2em;margin:0 .65em 0 -.09em;color:#003ed4;background:var(--acid);box-shadow:1px 2px 0 #bfd522}
+.home-intro h2{width:fit-content;font-size:clamp(52px,6.45vw,99px);transform:rotate(-3deg) skew(-5deg);margin:.25em 0 .36em -.022em}
+.home-intro em{display:block;text-shadow:0 .036em #0c208e}
+.home-intro p{max-width:36ch;font-size:clamp(17px,1.54vw,24px);letter-spacing:-.032em;line-height:1.36;text-wrap:pretty}
+.home-intro p+p{margin-top:.7em}
+.home-intro strong{color:var(--blue)}
+.home-demo{width:min(100%,568px);margin-inline:auto;position:relative;isolation:isolate}
+.home-band{position:absolute;top:8%;left:11%;height:66%;width:max(151%,56vw);max-width:none;z-index:-1;pointer-events:none}
+.home-toy{container-type:inline-size;width:100%;aspect-ratio:1.09;position:relative;isolation:isolate}
+.kitchen-set{position:absolute;top:1%;width:69%;right:0;aspect-ratio:1;isolation:isolate}
+.kitchen-set:after,.kitchen-set:before{content:"";position:absolute;z-index:-1}
+.kitchen-set:after{width:95%;height:14%;top:109%;left:4%;background:radial-gradient(ellipse closest-side,#301b1877,transparent)}
+.kitchen-set:before{width:54%;height:30%;top:88%;left:23%;border-radius:0 0 55% 55%/0 0 33% 33%;background:
+ linear-gradient(90deg,#010614aa,#0c135416 16%,#5baeff22 38%,#16094518 58%,#050932b0),
+ radial-gradient(#040a31 32%,transparent 35%) 0 0/.82cqw .82cqw,
+ radial-gradient(#090e32 30%,#243a8877 38%,transparent 47%) .41cqw .41cqw/.82cqw .82cqw,
+ linear-gradient(#101342 36%,#4757a0 78%,#1c2b70);box-shadow:inset 0 -.7cqw 1.4cqw #0d123577,0 .45cqw #1b2150,inset 0 .7cqw 4cqw #050d3a}
+.home-case,.home-screen,.sky{position:absolute}
+.home-case{inset:0;border-radius:21%;background:linear-gradient(147deg,#343554,#07071a 36%,#090b24 68%,#181d3c);box-shadow:inset 0 .3cqw .16cqw #b4e5ffb8,inset -.25cqw -.47cqw .3cqw #020427,0 0 0 .28cqw #151743,0 .56cqw #1f2150,0 .91cqw #030923,0 2.4cqw 3.3cqw #1609274f}
+.home-case:after{content:"";position:absolute;left:49.1%;top:2.15%;width:1.8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#6e82b9,#1f2450 25%,#02051d 60%);box-shadow:0 0 0 .23cqw #0007}
+.home-screen{inset:6%;border-radius:17.1%;overflow:hidden;color:var(--paper);background:#172871;isolation:isolate;box-shadow:0 0 0 .26cqw #010414}
+.home-screen:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 .5cqw .9cqw #07104591,inset 0 -.32cqw .86cqw #0a1438aa;background:linear-gradient(134deg,#fff1,transparent 44%);pointer-events:none}
+.sky{inset:0;background:radial-gradient(circle at 18% 19%,#fffbc8 0 .24cqw,transparent .29cqw),radial-gradient(circle at 90% 23%,#becdff 0 .27cqw,transparent .35cqw),radial-gradient(circle at 77% 5%,#fff8 0 .16cqw,transparent .23cqw),radial-gradient(circle at 8% 9%,#adfdff 0 .19cqw,transparent .26cqw),linear-gradient(#10205f,#172871 27%)}
+#home-porch{display:block;position:absolute;bottom:0;width:100%;height:auto}
+.home-call,.home-words{position:absolute;left:0;right:0;display:flex}
+.home-call{top:10%;align-items:center;justify-content:center;font:5.7cqw/1.1 Dot;letter-spacing:-.035em;text-shadow:0 .46cqw #0c1244}
+.home-call span+span{color:var(--acid);font-size:4.9cqw}
+.home-words{top:4.6%;flex-direction:column;align-items:start;gap:1.2cqw;padding-inline:7%;color:var(--navy);font:720 clamp(13px,3.94cqw,22px)/1.1 DM,sans-serif;letter-spacing:-.042em}
+.home-words span{padding:.34em .71em .41em;background:var(--paper);border-radius:1em;--tail:16%;box-shadow:0 .52cqw #12144a;position:relative;animation:home-say .28s .12s cubic-bezier(.2,.86,.47,1.37) both}
+.home-words span:after{content:"";position:absolute;top:88%;left:var(--tail);width:.58em;height:.68em;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.home-words span+span{align-self:end;--tail:75%;background:var(--acid);animation-delay:1.13s}
+.home-words span+span:after{transform:scaleX(-1)}
+#home[data-scene="idle"] .home-call span+span,#home[data-scene="ring"] .home-call span:first-child,#home[data-scene="answer"] .home-call,#home:not([data-scene="answer"]) :is(.home-words,.home-cat,.home-heart){display:none}
+.home-wrist{isolation:isolate;position:absolute;left:1%;width:37%;top:20%;height:73%;transform:rotate(-10deg);filter:drop-shadow(0 1.7cqw .47cqw #34102a29) drop-shadow(.9cqw 2.1cqw 2.3cqw #24103c42)}
+.strap{position:absolute;inset:0 14%;border-radius:17% / 9%;background:
+ linear-gradient(90deg,#a9280444,#ffeda357 9%,transparent 26%,#ff5e0011 74%,#b72d0099),
+ repeating-linear-gradient(#bb3e06 0,#ffe3a7 .66cqw,#ff7413 1.25cqw,#f85a00 2cqw,#b43200 2.4cqw);
+ box-shadow:inset .75cqw 0 .53cqw #ff6200,inset -.67cqw 0 #a73107,0 0 0 .2cqw #c63e06,0 .77cqw #b22e00}
+.watch-case{position:absolute;top:17%;inset-inline:0;height:66%;border-radius:27%/23%;background:linear-gradient(120deg,#7d8eaf,#ecfaff 6%,#595f86 17%,#07102b 35%,#252d4c 79%,#a5b0d2 91%,#262547);box-shadow:inset 0 .32cqw .36cqw #fff9,0 0 0 .32cqw #232147,0 .8cqw .15cqw #181936,0 1.7cqw 1.1cqw #660b1677}
+.watch-case:after{position:absolute;content:"";width:6.1%;height:18%;left:100%;top:24%;z-index:-1;border-radius:9% 46% 46% 9%;background:repeating-linear-gradient(#090e29,#d4dceb .36cqw,#282644 .57cqw);box-shadow:0 0 0 .21cqw #2a2352}
+.watch-dial{position:absolute;inset:2.3% 2.6%;border-radius:26%/22%;background:linear-gradient(130deg,#1e2441,#030620 46%,#0d1642);box-shadow:inset 0 .38cqw .34cqw #cad7f773,inset 0 0 0 .38cqw #0b081e,inset 0 -.3cqw 1cqw #050a29;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kitchen-tag{font:clamp(13px,4cqw,22px)/1.06 Dot;letter-spacing:-.045em;color:#fff8da}
+.wrist-toy{width:52%;margin:2% auto 1.5%;pointer-events:none}
+.wrist-ee{width:23%;position:absolute;left:38.5%;top:34.8%;pointer-events:none}
+.home-pointer{left:57%;width:42%;top:71.6%;rotate:10deg;animation:beckon 2.2s ease-in-out 2}
+#home:not([data-scene="idle"]) .home-pointer,html:not(.enhanced) .home-pointer{display:none}
+#home-key,#home-answer{position:relative;display:grid;place-items:center;min-height:44px;font:780 clamp(16px,4.24cqw,24px)/1 DM,sans-serif;letter-spacing:-.04em;border-radius:100px;color:#0b102f;touch-action:manipulation}
+#home-key{width:80%;height:26%}
+#home-key span,#home-answer:not([hidden]){display:grid;place-items:center;width:100%;height:max(9.7cqw,32px);border-radius:100px;background:var(--acid);box-shadow:inset 0 .45cqw .31cqw #fff9,0 .74cqw #afba05,0 1cqw .09cqw #758405;transition:transform .12s,box-shadow .12s}
+#home-key[aria-disabled=true]{cursor:default;color:var(--acid)}
+#home-key[aria-disabled=true] span{background:#192151;box-shadow:inset 0 0 0 1.5px #c1ed6444}
+#home-answer[hidden]{display:none}
+#home-answer:not([hidden]){position:absolute;z-index:2;bottom:7%;left:19%;width:62%;animation:home-say .26s cubic-bezier(.28,.6,.28,1.28) both}
+#home-key:focus-visible,#home-answer:focus-visible{outline:3px solid white;outline-offset:2px}
+@media(hover:hover){#home-key:hover span,#home-answer:hover{filter:brightness(1.08)}}
+#home-key:active span,#home-answer:not([hidden]):active{translate:0 .64cqw;box-shadow:inset 0 1cqw 1cqw #979e1799}
+.home-signal{position:absolute;top:15%;left:24%;display:flex;gap:1cqw;align-items:center;rotate:-23deg;color:#164df1;pointer-events:none}
+.home-signal i{height:5cqw;width:1.6cqw;background:currentColor;border-radius:2cqw;scale:.7}
+.home-signal i:first-child{rotate:-29deg;height:3cqw}
+.home-signal i:last-child{rotate:29deg;height:4cqw}
+#home[data-scene="ring"] .home-signal i{animation:home-pin .75s ease-out 3}
+.home-signal i:nth-of-type(2){animation-delay:.11s!important}
+.home-signal i:nth-of-type(3){animation-delay:.22s!important}
+#home[data-scene="ring"] .wrist-ee{animation:home-peek .44s ease 2}
+@keyframes home-pin{35%{scale:1.28;translate:0 -1.4cqw}}
+@keyframes home-peek{50%{scale:1 .32}}
+
+.home-foot,.home-foot>*,#home-sound{display:flex;align-items:center;justify-content:center;gap:.46em}
+.home-foot{margin:18px auto 0;gap:1.27em;color:#45445c;font-size:clamp(14px,1.19vw,18px);letter-spacing:-.02em}
+#home-sound{color:var(--navy);font:inherit;letter-spacing:inherit;border:1px solid #0a133b38;border-radius:100px;background:#fffb;height:44px;padding:0 .94em}
+#home-sound .ico{width:1.25em;height:1.25em}
+#home-sound[aria-pressed=true] .muted,#home-sound[aria-pressed=false] .soundwave,html:not(.enhanced) :is(#home-key,.home-foot,#home-step){display:none}
+#home .stars use:nth-child(odd){animation:home-glint 2.66s steps(3,end) infinite}
+#home .stars use:nth-child(even){animation:home-glint 4.1s steps(3,end) -2s infinite}
+#home .cloud{animation:home-cloud 12s steps(8,end) infinite alternate}
+#home .heartPuff{animation:home-puff 4.7s steps(14,end) infinite}
+#home .peepers{transform-origin:128px 57px;animation:home-wink 6s ease-in-out infinite}
+#home .frontDoor{transform-origin:74px 82px;transition:transform .35s cubic-bezier(.2,.86,.47,1.31)}
+#home .flag{transform-origin:31px 78px;transform:rotate(-90deg);transition:transform .41s cubic-bezier(.2,.75,.38,1.44)}
+#home .cottage{transform-origin:80px 85px}
+#home-porchLight{opacity:.11;transition:opacity .32s}
+#home .pathbeam{transition:opacity .3s}
+#home[data-scene="ring"] .flag{transform:rotate(0)}
+#home[data-scene="ring"] .cottage{animation:home-buzz .53s ease-in-out}
+#home[data-scene="ring"] #home-porchLight{opacity:.77;animation:home-glint .98s steps(3,end) 3}
+#home[data-scene="answer"] .frontDoor{transform:scaleX(.19)}
+#home[data-scene="answer"] #home-porchLight{opacity:.68}
+#home[data-scene="answer"] .pathbeam{opacity:.64}
+#home[data-scene="answer"] .cottage{animation:home-hop .39s ease-out}
+#home .home-cat{transform-origin:121px 99px;animation:home-dash .84s 1.12s steps(12,end) both}
+#home .home-tail{transform-origin:129px 96px;animation:home-wag 1.6s 1.9s steps(4,end) infinite alternate}
+#home .home-heart{animation:home-say .31s 1.93s cubic-bezier(.2,.86,.47,1.4) both;transform-origin:120px 72px}
+@keyframes home-glint{0%,43%,100%{opacity:1}48%,63%{opacity:.28}}
+@keyframes home-puff{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translate(6px,-14px);opacity:0}}
+@keyframes home-cloud{to{transform:translateX(8px)}}
+@keyframes home-wink{0%,68%,73%,100%{transform:scaleY(1)}70%,71%{transform:scaleY(.1)}}
+@keyframes home-buzz{20%,60%{transform:translateX(1.4px) rotate(1deg)}40%,80%{transform:translateX(-1.4px) rotate(-1deg)}}
+@keyframes home-hop{44%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes home-say{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes home-dash{0%{transform:translate(-41px,-14px) scale(.3);opacity:0}14%{opacity:1}28%{transform:translate(-38px,-6px) scale(.64)}48%{transform:translate(-32px,0) scale(.8)}72%{transform:translate(-14px,-6px)}90%{transform:translate(-4px,0)}100%{transform:none}}
+@keyframes home-wag{to{transform:rotate(13deg)}}
+@media(max-width:740px){
+ .home-spread{display:flex;flex-direction:column;padding-block:50px 38px;gap:20px}
+ .home-intro{text-align:center}
+ .home-lockup{justify-content:center}
+ .home-intro h2{font-size:clamp(34px,10.3vw,57px);margin:.43em auto .55em}
+ .home-intro em{display:inline}
+ .home-intro p{font-size:clamp(16px,4.24vw,19px);max-width:40ch;line-height:1.29;text-wrap:balance}
+ .home-intro p+p{margin-top:.6em}
+ .home-demo{width:min(100%,430px)}
+ .home-band{left:-30%;width:162%;top:17%;height:58%}
+ .home-foot{margin-top:13px;gap:.84em}
+ #home-sound{padding-inline:.76em}
+}
+@media(prefers-reduced-motion:reduce){.home-toy{transform:none}}
+@media print{#home{break-inside:avoid}.home-foot{display:none}}
+
+#bweeper .hero-screen{position:absolute;border:0;border-radius:17%/24%;touch-action:pan-y pinch-zoom;cursor:pointer;background:none;z-index:1}
+#bweeper .hero-screen:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 6px #0a133b}
+.shots .phone{left:8%}
+.shots .watch{right:7%;width:38%}
+#shop:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#6ff5ff1f 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,#6ff5ff22 1px,transparent 1px) 0 0/46px 46px;mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent);transform:skewY(-6deg);pointer-events:none}
+
+.demo-note:has(.prompt:not([hidden])) .demo-description{display:none}
+.demo-note:has(.prompt:not([hidden])){gap:12px}
 </style>
 </head>
 <body>
@@ -470,9 +606,9 @@ body:has(dialog[open]){overflow:hidden}
 <div class="sheet" id="top">
 <header class="nav wrap">
  <a href="#top" class="brand" aria-label="bweep home"><img src="assets/brand.svg" alt="bweep" width="650" height="148"></a>
- <nav aria-label="Explore"><a href="#how">How it works</a><a href="#chirps">Chirps</a><a href="#shop">Bweeper Shop</a><a href="#faq">FAQ</a></nav>
+ <nav aria-label="Explore"><a href="#how">How it works</a><a href="#chirps">Chirps</a><a href="#shop">Bweeper Shop</a><a href="#home">bweep Home</a><a href="#faq">FAQ</a></nav>
  <div class="nav-actions"><button id="volume" type="button" aria-label="Demo sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/><path class="muted" d="M14 7h3v2h2v2h-1V9h2V7h3v3h-2v4h2v3h-3v-2h-3v2h-3v-3h2v-4h-2z"/></svg><span>Sound on</span></button>
- <button class="make btn small" type="button">Pass a note <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></button></div>
+ <button class="make btn small" type="button">Write a note <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></button></div>
 </header>
 <main>
 <section class="hero" aria-labelledby="title" id="demo">
@@ -481,7 +617,7 @@ body:has(dialog[open]){overflow:hidden}
   <div class="intro"><div class="hero-title">
     <div class="tag"><svg class="wave" aria-hidden="true" viewBox="0 0 34 24"><rect width="3.6" rx="1.5" height="6" x="0" y="9"/><rect width="3.6" rx="1.5" height="13" x="5" y="5.5"/><rect width="3.6" rx="1.5" height="22" x="10" y="1"/><rect width="3.6" rx="1.5" height="12" x="15" y="6"/><rect width="3.6" rx="1.5" height="18" x="20" y="3"/><rect width="3.6" rx="1.5" height="11" x="25" y="6.5"/><rect width="3.6" rx="1.5" height="6" x="30" y="9"/></svg> An app for Apple Watch + iPhone</div>
     <h1 id="title">Your new <span>walkie-talkie.</span></h1>
-    <p class="standfirst">Hold to talk. Let go to listen.<span><br>Just like you remember.</span></p>
+    <p class="standfirst">Hold to talk. Let go to listen.<span><br>For the person you’d call from the next room.</span></p>
   </div>
   <div class="launch">
     <div class="primary-row"><a class="film btn yellow" href="assets/together.mp4"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M4 1h4v2h3v2h3v2h3v2h3v2h2v2h-2v2h-3v2h-3v2h-3v2H8v2H4z"/></svg> Play trailer</a><span class="length">0:24</span></div><div class="availability">Coming soon to the App Store</div>
@@ -500,7 +636,7 @@ body:has(dialog[open]){overflow:hidden}
    <div class="wheel"><button id="prev" aria-label="Previous color"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></button><span id="shade" aria-live="polite">Atomic Blue</span><button id="next" aria-label="Next color"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(180 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></button></div>
    <div id="colors" role="group" aria-label="Pick a Bweeper color"></div>
    </div>
-   <div class="demo-note"><span id="mic"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M8 4h2V2h5v2h2v7h-2v2h-2v-3h-2V8H8z M2 2h3v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-4v-2h-2v-2h-3v2h3v2H7v-2h3v-2H7v-2H5v-2H3V9h3v4h2v2h4v-2h-2v-2H8V9H6V7H4V5H2z M19 8h3v5h-2v2h-2v-3h1z"/></svg> Button demo · Mic off</span><button class="make prompt" type="button" hidden>Pass a note to your person <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></button></div>
+   <div class="demo-note"><span id="mic"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M8 4h2V2h5v2h2v7h-2v2h-2v-3h-2V8H8z M2 2h3v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-4v-2h-2v-2h-3v2h3v2H7v-2h3v-2H7v-2H5v-2H3V9h3v4h2v2h4v-2h-2v-2H8V9H6V7H4V5H2z M19 8h3v5h-2v2h-2v-3h1z"/></svg> <span class="demo-description">Button demo ·</span> Mic off</span><button class="make prompt" type="button" hidden>Write an ice cream note <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></button></div>
   </div>
 
  </div>
@@ -508,12 +644,12 @@ body:has(dialog[open]){overflow:hidden}
 <section id="how" class="night" aria-labelledby="how-title">
  <div class="wrap split">
   <div class="how-copy"><div class="tag"><svg class="wave" aria-hidden="true" viewBox="0 0 34 24"><rect width="3.6" rx="1.5" height="6" x="0" y="9"/><rect width="3.6" rx="1.5" height="13" x="5" y="5.5"/><rect width="3.6" rx="1.5" height="22" x="10" y="1"/><rect width="3.6" rx="1.5" height="12" x="15" y="6"/><rect width="3.6" rx="1.5" height="18" x="20" y="3"/><rect width="3.6" rx="1.5" height="11" x="25" y="6.5"/><rect width="3.6" rx="1.5" height="6" x="30" y="9"/></svg> How it works</div>
-   <h2 id="how-title">It takes <em>two.</em></h2>
-   <p class="live-note">Keep bweep open on both ends to talk live.</p>
+   <h2 id="how-title">Pick your <em>person.</em></h2>
+   <p class="live-note">Add your people. Talk to one at a time.</p>
    <div id="steps">
-    <details open name="steps" data-step="0"><summary><b>01</b>Invite your person. <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></summary><p>Send a private invite. When they join, you confirm it’s them. Give their tag a color on your keyring.</p></details>
-    <details name="steps" data-step="1"><summary><b>02</b>Hold to talk. <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></summary><p>Hold the button, wait for the chirp, then talk. They’ll hear you as you speak.</p></details>
-    <details name="steps" data-step="2"><summary><b>03</b>Let go to listen. <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></summary><p>Now it’s their turn. If you spoke from your linked Watch, it gets first dibs on the reply.</p></details>
+    <details open name="steps" data-step="0"><summary><b>01</b>Start with a friend. <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></summary><p>Send a private invite. When they join, you approve them. Give them a color on your keyring. Then invite another friend.</p></details>
+    <details name="steps" data-step="1"><summary><b>02</b>Both here? Hold to talk. <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></summary><p>Both open bweep on iPhone or Apple Watch. Hold the button, wait for the chirp, then talk. Let go to hear their reply.</p></details>
+    <details name="steps" data-step="2"><summary><b>03</b>Away? Give them a Buzz. <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M14 2h4v4h-3v3h-3v2H9v2h3v2h3v3h3v4h-4v-2h-3v-3H8v-3H5v-4h3V7h3V4h3z"/></svg></summary><p>A Buzz asks them to open bweep. No answer? Hold to record a voice note, then tap Send. They choose when to play it.</p></details>
    </div>
   </div>
   <div class="shots">
@@ -527,7 +663,7 @@ body:has(dialog[open]){overflow:hidden}
 <section class="sampler" id="chirps" aria-labelledby="chirps-title">
  <div class="wrap">
   <div class="disco"><img class="sticker cans" src="assets/smile.svg" alt="" loading="lazy"><h2 id="chirps-title">Chirp like it’s <em>’99.</em></h2><img class="sticker cd" src="assets/cd.svg" alt="" loading="lazy"></div>
-  <p>Pick a sound for the button up top.</p>
+  <p>Pick a sound. Try it on any color up top.</p>
   <div class="pads" role="group" aria-label="Chirp selection"><button type="button" data-pad="soft" aria-pressed="true" class="pad" style="--face:#68eff9;--edge:#198cc7;--ink:#072989"><svg xmlns="http://www.w3.org/2000/svg" class="stamp" aria-hidden="true" viewBox="0 0 23 19"><rect x="4" y="4" width="8" height="15" fill="#072989"/><rect x="2" y="6" width="12" height="11" fill="#072989"/><rect x="0" y="8" width="16" height="7" fill="#072989"/><rect x="4" y="6" width="7" height="2" fill="#fff9df"/><rect x="3" y="8" width="2" height="3" fill="#fff9df"/><rect x="11" y="13" width="2" height="2" fill="#fff9df"/><rect x="16" y="0" width="5" height="8" fill="#072989"/><rect x="14" y="2" width="9" height="4" fill="#072989"/><rect x="16" y="2" width="3" height="2" fill="#fff9df"/><rect x="19" y="10" width="2" height="6" fill="#fff9df"/><rect x="17" y="12" width="6" height="2" fill="#fff9df"/></svg><i><span class="loud"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/></svg></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M2 12h4v3h3v2h2v-4h3v-3h3V7h3V4h3v5h-3v3h-3v3h-3v3h-3v3H8v-2H5v-3H2z"/></svg></span></i><small>Bubble</small><strong>Soft Pop</strong></button><button type="button" data-pad="bits" aria-pressed="false" class="pad" style="--face:#caabff;--edge:#8653e6;--ink:#430698"><svg xmlns="http://www.w3.org/2000/svg" class="stamp" aria-hidden="true" viewBox="0 0 23 19"><rect x="4" y="4" width="15" height="10" fill="#430698"/><rect x="2" y="6" width="19" height="10" fill="#430698"/><rect x="0" y="9" width="5" height="9" fill="#430698"/><rect x="18" y="9" width="5" height="9" fill="#430698"/><rect x="5" y="16" width="2" height="2" fill="#430698"/><rect x="16" y="16" width="2" height="2" fill="#430698"/><rect x="6" y="7" width="2" height="6" fill="#fff9df"/><rect x="4" y="9" width="6" height="2" fill="#fff9df"/><rect x="14" y="10" width="2" height="2" fill="#fff9df"/><rect x="17" y="8" width="2" height="2" fill="#fff9df"/><rect x="10" y="2" width="3" height="2" fill="#430698"/><rect x="12" y="0" width="4" height="2" fill="#430698"/></svg><i><span class="loud"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/></svg></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M2 12h4v3h3v2h2v-4h3v-3h3V7h3V4h3v5h-3v3h-3v3h-3v3h-3v3H8v-2H5v-3H2z"/></svg></span></i><small>8-bit</small><strong>Pocket Bits</strong></button><button type="button" data-pad="pearl" aria-pressed="false" class="pad" style="--face:#ff95c6;--edge:#ec267a;--ink:#670438"><svg xmlns="http://www.w3.org/2000/svg" class="stamp" aria-hidden="true" viewBox="0 0 23 19"><rect x="3" y="4" width="5" height="2" fill="#670438"/><rect x="10" y="4" width="5" height="2" fill="#670438"/><rect x="1" y="6" width="16" height="5" fill="#670438"/><rect x="1" y="11" width="14" height="2" fill="#670438"/><rect x="3" y="13" width="10" height="2" fill="#670438"/><rect x="5" y="15" width="6" height="2" fill="#670438"/><rect x="7" y="17" width="2" height="2" fill="#670438"/><rect x="3" y="6" width="4" height="2" fill="#fff9df"/><rect x="3" y="8" width="2" height="2" fill="#fff9df"/><rect x="19" y="0" width="2" height="6" fill="#670438"/><rect x="17" y="2" width="6" height="2" fill="#670438"/><rect x="18" y="11" width="2" height="6" fill="#fff9df"/><rect x="16" y="13" width="6" height="2" fill="#fff9df"/></svg><i><span class="loud"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/></svg></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M2 12h4v3h3v2h2v-4h3v-3h3V7h3V4h3v5h-3v3h-3v3h-3v3h-3v3H8v-2H5v-3H2z"/></svg></span></i><small>Pager ’95</small><strong>Pearl</strong></button><button type="button" data-pad="skip" aria-pressed="false" class="pad" style="--face:#ffb447;--edge:#f47316;--ink:#693211"><svg xmlns="http://www.w3.org/2000/svg" class="stamp" aria-hidden="true" viewBox="0 0 23 19"><rect x="3" y="0" width="2" height="6" fill="#693211"/><rect x="10" y="4" width="4" height="2" fill="#693211"/><rect x="2" y="6" width="14" height="13" fill="#693211"/><rect x="0" y="8" width="18" height="9" fill="#693211"/><rect x="2" y="8" width="14" height="6" fill="#fff9df"/><rect x="3" y="15" width="5" height="2" fill="#fff9df"/><rect x="5" y="10" width="2" height="2" fill="#693211"/><rect x="11" y="10" width="2" height="2" fill="#693211"/><rect x="10" y="15" width="2" height="2" fill="#80320d"/><rect x="14" y="15" width="2" height="2" fill="#80320d"/><rect x="16" y="1" width="3" height="3" fill="#693211"/><rect x="19" y="3" width="2" height="3" fill="#693211"/><rect x="21" y="5" width="2" height="4" fill="#693211"/></svg><i><span class="loud"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/></svg></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M2 12h4v3h3v2h2v-4h3v-3h3V7h3V4h3v5h-3v3h-3v3h-3v3h-3v3H8v-2H5v-3H2z"/></svg></span></i><small>Toy Radio</small><strong>Skip</strong></button></div>
   <button id="unmute" hidden>Sound is off. Turn it on</button><div class="after-pads"><span class="sr" id="now-playing" role="status"></span><a href="#demo" class="try-again">Try it on your Bweeper <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></a></div>
  </div>
@@ -536,6 +672,7 @@ body:has(dialog[open]){overflow:hidden}
  <div class="wrap">
   <div class="tag"><svg class="wave" aria-hidden="true" viewBox="0 0 34 24"><rect width="3.6" rx="1.5" height="6" x="0" y="9"/><rect width="3.6" rx="1.5" height="13" x="5" y="5.5"/><rect width="3.6" rx="1.5" height="22" x="10" y="1"/><rect width="3.6" rx="1.5" height="12" x="15" y="6"/><rect width="3.6" rx="1.5" height="18" x="20" y="3"/><rect width="3.6" rx="1.5" height="11" x="25" y="6.5"/><rect width="3.6" rx="1.5" height="6" x="30" y="9"/></svg> Bweeper Shop · Sneak peek</div>
   <h2 id="shop-title">Press for <em>a surprise.</em></h2>
+  <p class="shop-detail">Try them in the Shop. Buy a pack once, keep all six Bweepers and three chirps. Mix and match.</p>
   <div class="shelf" aria-label="Three Bweeper previews">
    <div class="novelty"><div class="print"></div><span>Deep End</span></div>
    <div class="novelty"><div class="print"></div><span>Gumball</span></div>
@@ -546,13 +683,148 @@ body:has(dialog[open]){overflow:hidden}
   <div class="shop-copy"><button type="button" class="shop-sound" aria-label="Shop sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/><path class="muted" d="M14 7h3v2h2v2h-1V9h2V7h3v3h-2v4h2v3h-3v-2h-3v2h-3v-3h2v-4h-2z"/></svg><span>Sound on</span></button><span>From the Unhinged packs</span></div>
  </div>
 </section>
+<section id="home" aria-labelledby="home-title" data-scene="idle">
+ <div class="wrap home-spread">
+  <div class="home-intro">
+   <div class="home-lockup"><img src="assets/brand.svg" alt="bweep" width="650" height="148" loading="lazy"><span>Home</span> Concept</div>
+   <h2 id="home-title">Buzz the <em>kitchen.</em></h2>
+   <p>What if the kitchen had its own Bweeper? We’re exploring that idea for Apple HomeView.</p>
+   <p>Buzz from your wrist. Someone at home taps <strong>Answer</strong>. Then everyone in the room can hear and reply.</p>
+  </div>
+  <div class="home-demo">
+   <svg class="home-band" viewBox="0 0 620 230" aria-hidden="true" fill="none" preserveAspectRatio="none">
+    <defs><path id="home-stripe" d="M2 157C133 28 210 246 408 104S634 94 680 78"/></defs>
+    <g stroke-width="11">
+     <use href="#home-stripe" stroke="#ffeb5c" y="-35"/><use href="#home-stripe" stroke="#ff8d0c" y="-25"/>
+     <use href="#home-stripe" stroke="#ff3d72" y="-15"/><use href="#home-stripe" stroke="#fe86da" y="-5"/>
+     <use href="#home-stripe" stroke="#9756ff" y="5"/><use href="#home-stripe" stroke="#256aff" y="15"/>
+     <use href="#home-stripe" stroke="#62efff" y="25"/><use href="#home-stripe" stroke="#dcfa20" y="35"/>
+    </g>
+   </svg>
+   <div class="home-toy">
+    <div class="kitchen-set">
+     <div class="home-case" aria-hidden="true"></div>
+     <div class="home-screen">
+      <div class="sky" aria-hidden="true">
+     <svg id="home-porch" viewBox="0 -10 160 114" xmlns="http://www.w3.org/2000/svg" role="presentation" aria-hidden="true">
+     <defs>
+      <linearGradient id="home-evening" x2="0" y2="1"><stop stop-color="#172871"/><stop offset=".45" stop-color="#304bb0"/><stop offset=".7" stop-color="#987bca"/><stop offset=".84" stop-color="#ff9e73"/><stop offset="1" stop-color="#ffda75"/></linearGradient>
+      <linearGradient id="home-floor" x2="0" y2="1"><stop stop-color="#0f7669"/><stop offset="1" stop-color="#0b1a4d"/></linearGradient>
+      <radialGradient id="home-halo"><stop stop-color="#fff360" stop-opacity=".85"/><stop offset=".48" stop-color="#ffe54c" stop-opacity=".24"/><stop offset="1" stop-color="#ffdaf3" stop-opacity="0"/></radialGradient>
+      <pattern id="home-siding" width="8" height="5" patternUnits="userSpaceOnUse"><path fill="#346dff" d="M0 0H8V5H0Z"/><path fill="#003fc2" d="M0 4H8V5H0Z"/><path fill="#4595ff" d="M0 0H8V1H0Z"/></pattern>
+      <pattern id="home-tiles" width="7" height="4" patternUnits="userSpaceOnUse"><path fill="#001d8a" d="M0 0H7V4H0Z"/><path fill="#1240d5" d="M0 0H6V3H0Z"/><path fill="#3a70fa" d="M0 0H5V1H0Z"/></pattern>
+      <g id="home-fir"><path fill="#0e1949" d="M-2 0h4v-6h9v-4h-3v-4h-3v-3h4v-4H6v-5H3v-5h2v-3H3v-6H1v-5h-2v4h-2v5h-2v6h2v3h-3v5h-3v6h4v3h-3v4h-3v4h9z"/><path fill="#207676" d="M-1-41h1v8h-2v6h-1v-7h2zM-3-25h3v2h-2v3h-2v2h-3v-3h2v-3h2zM-5-13h3v2h-2v3h-5v-1h3v-3h1z"/><path fill="#104059" d="M1-31h2v5h2v3h2v4H4v-3H2ZM0-13h5v3h2v3H2v-2H0Z"/></g>
+      <path id="home-glint" fill="#fffbd6" d="M-1-3h2v2h2v2H1v2h-2V1h-2v-2h2z"/>
+      <path id="home-heart" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H4v1H3V6H2V5H1V4H0V1h1z"/>
+      <g id="home-window">
+        <path fill="#090e38" d="M0 3h2V1h15v2h2v18H0z"/>
+        <path fill="#56caff" d="M-1 20h21v2H-1zM1 2h1v-2h15v2H2v16H1z"/>
+        <rect x="3" y="4" width="13" height="14" fill="#eaff2a" class="glass"/>
+        <g class="windowSmile" transform="translate(4.45 5.9) scale(.0455)"><path fill="#0b1454" d="M121 0 C181 0 222 33 222 76 C222 100 212 112 190 112 L93 112 Q82 112 87 127 C96 151 133 157 167 138 C200 118 222 132 222 157 C222 194 175 228 121 228 C52 228 0 183 0 119 C0 59 52 0 121 0 Z"/><g class="peepers" fill="#eaff2a"><circle cx="103" cy="57" r="15.5"/><circle cx="153" cy="57" r="15.5"/></g></g>
+      </g>
+      <g id="home-hedge"><path fill="#071535" d="M-9 0v-6h2v-3h5v-2h6v3h4v2h2v6Z"/><path fill="#119d81" d="M-7-6v-2h5v-2h5v2h3v2H1v-1h-3v2h-3v1h-2Z"/><path fill="#93d95a" d="M-7-8h4v1h-4zm5-2h4v1h-4Z"/><path fill="#fa7483" d="M-5-4h2v2h-2zM3-6h2v2H3Z"/></g>
+      <g id="home-fence"><path fill="#ffe0a6" d="M1-8h2v-1h1v1h1V0H1ZM7-8h1v-1h2v1h1V0H7ZM13-8h1v-1h2v1h1V0h-4ZM0-6h18v2H0z"/><path d="M0-4h18v1H0z" fill="#b2827c"/></g>
+     </defs>
+     <path fill="url(#home-evening)" d="M0 -10h160v114H0z"/>
+     <g shape-rendering="crispEdges">
+     <g class="stars">
+      <use href="#home-glint" x="15" y="34"/><use href="#home-glint" x="121" y="28"/><use href="#home-glint" x="76" y="14"/><use href="#home-glint" x="35" y="48"/>
+      <path fill="#cedbff" d="M11 48h2v1h-2zM44 26h1v2h-1zM62 22h1v1h-1zM54 33h2v1h-2zM91 24h1v1h-1zM139 36h2v1h-2zM128 43h1v1h-1zM151 26h1v2h-1zM6 22h1v1H6zM86 10h1v1h-1zM110 38h1v1h-1zM50 43h1v1h-1zM29 23h2v1h-2Z"/>
+     </g>
+     <g class="moon" transform="translate(23 30)"><path fill="#ffed93" d="M7 0h4v2H8v2H6v6h2v2h2v2h7v2h-3v2H6v-2H3v-2H1V6h2V4h2V2h2Z"/><path fill="#fffddd" d="M7 0h3v1H7zm-2 2h2v2H5zM3 4h2v2H3zM1 6h2v7H1z"/></g>
+     <g class="cloud">
+      <path d="M-12 55H1v-3H6v-3h9v2h4v3h7v2h6v2H-12zm116-8h9v-3h5v-2h8v3h5v2h6v2h-33z" fill="#efb2c8" opacity=".69"/>
+      <path d="M-12 58h45v1H-12zm114-9h36v1h-36z" fill="#ffdae2" opacity=".7"/>
+     </g>
+     <g fill="#494192"><path d="M0 74h6v-3h9v-4h9v-4h8v-3h10v3h6v3h9v3h7v3h38v-5h8v-3h9v-4h7v-3h13v3h7v4h14v25H0Z"/></g>
+     <path fill="#163a7a" d="M0 64h16v4h12v4h9v3h15v3h47v-4h12v-4h13v1h8v-2h10v-4h18v25H0Z"/>
+     <g opacity=".88"><use href="#home-fir" transform="translate(24 84) scale(.57)"/><use href="#home-fir" transform="translate(128 85) scale(.71)"/></g>
+     <path d="M0 81h160v23H0z" fill="url(#home-floor)"/>
+     <use href="#home-fir" transform="translate(10 90) scale(.86)"/><use href="#home-fir" transform="translate(147 89) scale(1.14)"/><use href="#home-fir" transform="translate(158 89) scale(.81)"/>
+     <use href="#home-fence" x="19" y="88"/><use href="#home-fence" x="37" y="88"/><use href="#home-fence" x="115" y="88"/>
+     <g class="cottage">
+      <path fill="#070e3b" d="M43 53h74v35H43z"/><path fill="url(#home-siding)" d="M45 55h70v30H45z"/>
+      <path fill="#147ee6" d="M45 60h3v24h-3zm67 0h2v24h-2z"/><path fill="#51bcfb" d="M45 60h1v24h-1zm69 0h1v24h-1z"/>
+      <path fill="#091147" d="M98 47V29h-2v-7h17v7h-2v19z"/><path fill="#fa5d37" d="M100 25h9v22h-9z"/><path fill="#ffbc5f" d="M98 24h13v3H98zM100 32h6v1h-6zm4 5h5v1h-5z"/>
+      <path fill="#0b154b" d="M37 61v-9h6v-5h7v-5h8v-5h7v-5h7v-5h16v5h7v5h8v5h7v5h7v5h6v9h-7v2H44v-2z"/>
+      <path fill="url(#home-tiles)" d="M40 58v-4h6v-5h7v-5h7v-5h8v-5h7v-5h10v5h7v5h8v5h7v5h7v5h6v4z"/>
+      <path fill="#68ddff" d="M40 54h6v-5h7v-5h7v-5h7v-5h7v-5h12v2H76v5h-7v5h-7v5h-7v5h-7v5h-8z"/>
+      <path fill="#1978ef" d="M86 29v5h7v5h7v5h7v5h7v5h6v2h-8v-5h-7v-5h-7v-5h-7v-5h-7v-7zM40 57h80v2H40z"/>
+      <g fill="#82d6ff"><path d="M74 48h2v6h-2zm5-3h2v9h-2zm5 3h2v6h-2z"/></g>
+      <g class="eyes"><use href="#home-window" x="49" y="61"/><use href="#home-window" x="92" y="61"/></g>
+      <g class="doorFrame">
+       <path d="M71 68h2v-3h14v3h2v19H71z" fill="#0a1342"/>
+       <path fill="#ffdc82" d="M74 68h12v18H74z"/>
+       <path fill="#fff9d2" d="M74 68h2v17h-2zM82 75h4v11h-4z"/>
+       <g class="frontDoor"><path fill="#ff6c13" d="M74 68h12v18H74z"/><path fill="#ffc534" d="M74 68h12v2H74zM74 70h1v16h-1z"/><path fill="#bd330e" d="M85 70h1v16H75v-1h10Z"/><path fill="#9e3408" d="M77 72h6v5h-6z"/><path fill="#ffe573" d="M77 72h6v4h-6zM82 79h2v2h-2z"/></g>
+       <path fill="#cbcbf0" d="M70 86h20v2H70zm-3 3h26v2H67z"/>
+       <path fill="#ffcf36" class="light" d="M78 61h4v3h-4z"/>
+      </g>
+     </g>
+     <path fill="#878bad" d="M67 91h26v2h4v3h5v3h6v3h6v2H46v-2h6v-3h6v-3h5v-3h4z"/>
+     <path fill="#fff2c7" class="pathbeam" opacity="0" d="M74 86h12l15 18H59Z"/>
+     <use href="#home-hedge" x="46" y="89"/><use href="#home-hedge" x="57" y="92"/><use href="#home-hedge" x="112" y="90"/><use href="#home-hedge" x="124" y="93"/>
+     <path d="M27 81h3v16h-3z" fill="#f7dcad"/><path fill="#071042" d="M20 74h3v-2h10v2h2v10H20Z"/><path fill="#ff5864" d="M21 76h2v-2h10v2h1v6H21z"/><path fill="#992963" d="M21 77h5v5h-5z"/>
+     <path class="flag" fill="#ffd344" d="M30 78v-11h7v5h-5v6Z"/>
+     <g class="heartPuff" fill="#ff9975"><use href="#home-heart" x="101" y="13"/></g>
+     <path fill="#ffc866" d="M8 93h2v2H8zM42 94h2v2h-2zM115 97h2v2h-2zM139 90h2v2h-2zM130 95h2v2h-2Z"/>
+     </g>
+     <ellipse cx="80" cy="64" rx="16" ry="15" fill="url(#home-halo)" id="home-porchLight"/>
+     <g class="home-cat" shape-rendering="crispEdges">
+      <path fill="#091338" d="M113 99h20v2h-20z"/>
+      <g class="home-tail">
+       <path fill="#0c1238" d="M128 95h4v-2h2v-4h-2v-4h4v2h2v7h-2v2h-2v2h-6z"/>
+       <path fill="#ff9e2d" d="M129 96h4v-2h2v-5h2v4h-2v2h-2v2h-4z"/>
+       <path fill="#fff6b7" d="M133 86h2v2h-2z"/>
+      </g>
+      <path fill="#0c1238" d="M114 79h2v1h2v2h4v-2h2v-1h2v9h2v2h2v3h1v5h-2v2h-5v-2h-4v2h-5v-2h1v-3h1v-3h-3v-2h-2v-5h2z"/>
+      <path fill="#ff8a1e" d="M115 81h1v1h2v1h4v-1h2v-1h1v5h1v4h-2v1h-8v-1h-2v-4h1zM118 93h10v2h1v3h-4v-2h-5v2h-3v-2h1z"/>
+      <path fill="#ffc33f" d="M116 84h2v1h-2zm4 0h2v1h-2zm6 9h1v2h-1z"/>
+      <path fill="#fff7da" d="M114 88h4v-1h2v1h5v2h-2v1h-7v-1h-2zM118 93h3v3h-3zm-1 4h2v2h-2zm8 0h3v2h-3z"/>
+      <path fill="#091038" d="M116 86h1v2h-1zM122 86h1v2h-1zM118 88h2v1h-2z"/>
+      <path fill="#ff376e" d="M117 91h8v2h-8z"/>
+      <path fill="#ffea1a" d="M119 92h2v2h-2z"/>
+     </g>
+     <use class="home-heart" fill="#ff6396" href="#home-heart" x="116" y="69"/>
+     </svg>
+      </div>
+      <div class="home-call" aria-hidden="true"><span>Kitchen</span><span>Mia’s buzzing!</span></div>
+      <div class="home-words" aria-hidden="true"><span>Fed the cat?</span><span>Twice. He’s lying.</span></div>
+      <button type="button" id="home-answer" hidden aria-label="Answer in the kitchen">Answer</button>
+     </div>
+    </div>
+    <div class="home-wrist">
+     <div class="strap" aria-hidden="true"></div>
+     <div class="watch-case">
+      <div class="watch-dial">
+       <span class="kitchen-tag" aria-hidden="true">Kitchen</span>
+       <img class="wrist-toy" src="assets/toy/skin_39.webp" width="1250" height="1250" alt="" loading="lazy" draggable="false">
+       <svg class="wrist-ee" viewBox="4.3 8.3 23.4 12.6" aria-hidden="true"><g fill="#03071b"><g transform="translate(4.65 8.6) scale(.049 .052)"><path d="M121 0 C181 0 222 33 222 76 C222 100 212 112 190 112 L93 112 Q82 112 87 127 C96 151 133 157 167 138 C200 118 222 132 222 157 C222 194 175 228 121 228 C52 228 0 183 0 119 C0 59 52 0 121 0 Z"/><circle cx="97" cy="56" r="20" fill="#e8ff08"/><circle cx="162" cy="56" r="20" fill="#e8ff08"/></g><g transform="translate(16.55 8.6) scale(.049 .052)"><path d="M121 0 C181 0 222 33 222 76 C222 100 212 112 190 112 L93 112 Q82 112 87 127 C96 151 133 157 167 138 C200 118 222 132 222 157 C222 194 175 228 121 228 C52 228 0 183 0 119 C0 59 52 0 121 0 Z"/><circle cx="97" cy="56" r="20" fill="#e8ff08"/><circle cx="162" cy="56" r="20" fill="#e8ff08"/></g></g></svg>
+       <button type="button" id="home-key" aria-label="Buzz Kitchen" aria-describedby="home-step"><span>Buzz</span></button>
+      </div>
+     </div>
+     <img class="home-pointer sticker" src="assets/cursor.svg" alt="" width="45" height="45" loading="lazy" draggable="false">
+    </div>
+    <div class="home-signal" aria-hidden="true"><i></i><i></i><i></i></div>
+   </div>
+   <div class="home-foot">
+    <button type="button" id="home-sound" aria-label="Home demo sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M1 8h5V6h3V4h3v16H9v-2H6v-2H1z"/><path class="soundwave" d="M14 8h2v2h2v4h-2v2h-2v-3h1v-2h-1z M17 4h2v2h2v2h2v8h-2v2h-2v2h-2v-3h2v-2h1V9h-1V7h-2z"/><path class="muted" d="M14 7h3v2h2v2h-1V9h2V7h3v3h-2v4h2v3h-3v-2h-3v2h-3v-3h2v-4h-2z"/></svg><span>Sound on</span></button>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M8 4h2V2h5v2h2v7h-2v2h-2v-3h-2V8H8z M2 2h3v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-4v-2h-2v-2h-3v2h3v2H7v-2h3v-2H7v-2H5v-2H3V9h3v4h2v2h4v-2h-2v-2H8V9H6V7H4V5H2z M19 8h3v5h-2v2h-2v-3h1z"/></svg> Demo · Mic off</span>
+   </div>
+   <span class="sr" id="home-step" role="status">Buzz from the watch. Answer in the kitchen. Microphone off.</span>
+  </div>
+ </div>
+</section>
 <section class="faq wrap" id="faq">
  <div><h2>Good<br> questions.</h2></div>
  <div class="answers">
  <details><summary>Do I need an Apple Watch? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>Nope. You can both use iPhone, both use Apple Watch, or mix and match. Each of you needs the app and an internet connection.</p></details>
- <details><summary>Is this Apple’s Walkie-Talkie? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>bweep is an independent app. When Walkie-Talkie went away in watchOS 27, we missed it too. So we made our own, with see-through cases and a button that goes bweep.</p></details>
- <details><summary>Do we both need the app open? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>Yes, for live talk, keep bweep open on both ends. If the connection drops, the optional Catch missed words setting lets you choose whether to send a short backup clip.</p></details>
- <details><summary>Can anyone talk to me? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>Only people you’ve paired with. There’s no public directory. Choose Later for one person, or Quiet for everyone.</p></details>
+ <details><summary>Is this Apple’s Walkie-Talkie? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>bweep is an independent app. We missed Walkie-Talkie on Apple Watch. So we made our own, with see-through cases and a button that goes bweep.</p></details>
+ <details><summary>Do we both need the app open? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>For live talk, yes. If your friend’s away, Buzz them or send a voice note. It waits for them to tap Play and expires 15 minutes after recording.</p></details>
+ <details><summary>Can anyone talk to me? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>Only people you’ve paired with can reach your personal Bweeper. There’s no public directory. Choose Later for one person, or Quiet for everyone.</p></details>
+ <details><summary>One account for my iPhone and Watch? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>Yes. Set up on iPhone, then choose Use my iPhone on your Watch. You’ll have the same people and Bweeper on both.</p></details>
+ <details><summary>Do we both need to pay? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>We’re planning an annual Voice plan. If you have it, you can talk with all your people, even if they don’t subscribe. Bweeper packs are separate, one-time purchases.</p></details>
+ <details><summary>Can I Buzz my kitchen yet? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>We’re exploring that idea with <a href="#home">bweep Home</a>. It’s a concept for a shared screen. You can play both sides of the demo here.</p></details>
  <details class="demo-faq"><summary>Does the demo use my microphone? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>No. The two voices here are prerecorded. Your color and chirp choices stay in this tab.</p></details>
  <details><summary>When can I get bweep? <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg></summary><p>We’re testing bweep on iPhone and Apple Watch. We’ll put the App Store link right here when it’s ready.</p></details>
  </div>
@@ -562,8 +834,8 @@ body:has(dialog[open]){overflow:hidden}
  <div class="end">
   <div class="wrap"><h2>Your people.<br><em>One bweep away.</em></h2>
   <div class="folded" aria-hidden="true"><span>for you</span><img loading="lazy" alt="" src="assets/heart.svg"></div>
-  <button class="make btn yellow">Pass a note <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></button>
-  <p>Pick two colors. Doodle on the note. Pass it on.</p></div>
+  <button class="make btn yellow">Write a note <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></button>
+  <p>You know who’d get the other one.</p></div>
  </div>
  <div class="wrap signature"><a href="#top" class="brand" aria-label="bweep home"><img src="assets/brand.svg" alt="bweep" width="650" height="148" loading="lazy"></a><span>© bweep</span><a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true" class="ico" fill="currentColor" ><path transform="rotate(-90 12 12)" d="M3 10h13V7h-3V4h-3V1h4v2h3v3h3v3h3v6h-3v3h-3v3h-3v2h-4v-3h3v-3h3v-3H3z"/></svg></a></div>
 </footer>
@@ -1302,9 +1574,20 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const move=(el,frames,options)=>!reduced.matches && el.animate?.(frames,options)
 const cabinet=$('#cabinet'), player=$('#theater video'), theater=$('#theater'), card=$('#card')
 const volume=$('#volume'), speech=$('#speech'),shopSound=$('.shop-sound')
+const soundControls=[volume,shopSound,$('#home-sound')]
+// The LCD invites a tap. The real button still uses its own contour and
+// activates on press. Commit an LCD tap on lift so vertical swipes just scroll.
+const screenTap=document.createElement('button')
+screenTap.type='button'
+screenTap.className='hero-screen'
+screenTap.setAttribute('aria-label','Play the sample on the screen')
+screenTap.setAttribute('aria-describedby','mic')
+toy.button.parentElement.append(screenTap)
 let index=0, chirp='soft', sound=true
 function refresh(){
  const {x,y,w,h}=toy.current.keys[0]
+ const [l,t,width,height]=toy.current.lcd.map(value=>value/1024*100+'%')
+ Object.assign(screenTap.style,{left:l,top:t,width,height})
  cabinet.style.setProperty('--x',(x+.14*w)*100+'%')
  cabinet.style.setProperty('--y',(y+.05*h)*100+'%')
 }
@@ -1400,7 +1683,7 @@ function prepareClip(id){
    n+=8+size+(size&1)
  }
 }
-for(const id of [...PadButtons.map(el=>el.dataset.pad+'-ready'),...BweepToy.samples.map(s=>s.id)]){
+for(const id of [...PadButtons.flatMap(el=>['-ready','-incoming','-joined'].map(s=>el.dataset.pad+s)),...BweepToy.samples.map(s=>s.id)]){
  try{prepareClip(id)}catch{} // Older browsers can still use native media.
 }
 let sessionReset,ownsCategory=false
@@ -1450,7 +1733,7 @@ function stopPreview(shopOnly=false){
 }
 // Queue exactly one source, even on a suspended clock. A browser that requires
 // user activation can resume this SAME source. Never schedule another on lift.
-function preview(id){
+function preview(id,level=1){
  if(!sound||document.hidden)return
  stopPreview()
  output()
@@ -1460,11 +1743,12 @@ function preview(id){
    warm()
    if(ac)try{
      // Deep End peaks at .113, compared with .294 and .299 for the other toys.
-     v=startBuffer(clip,id==='skin_113'?2.5:1,true)
+     v=startBuffer(clip,id==='skin_113'?2.5:level,true)
    }catch{}
  }
  if(!v){
    v=new Audio(src('audio/'+id+'.wav'))
+   v.volume=level
    v.play().catch(()=>{if(playing===v)stopPreview()})
  }
  playing=v
@@ -1480,7 +1764,7 @@ function silence(){
 }
 function audible(value){
  sound=value
- for(const el of [volume,shopSound]){
+ for(const el of soundControls){
    el.setAttribute('aria-pressed',String(value))
    el.title=el.querySelector('span').textContent=value?'Sound on':'Sound off'
  }
@@ -1489,7 +1773,7 @@ function audible(value){
  if(!value){spoken=false;silence()}
 }
 function toggleSound(){audible(!sound);if(sound)preview(chirp+'-ready')}
-for(const control of [volume,shopSound]){
+for(const control of soundControls){
  // WebKit can swallow a synthetic click if a caption changes between down and
  // up. Commit a stationary touch on lift and suppress its compatibility click.
  let finger
@@ -1540,7 +1824,7 @@ function release(){
    const length=reply?Math.ceil(reply.buffer.duration*1000):2700
    later(()=>bounce($('.love'),1.28),Math.max(0,length-570))
    later(()=>{toy.state('idle');toy.blink();if(spoken)cue(chirp+'-release',.55,180)},length+90)
-   later(()=>{reset();$('#mic').classList.add('sr');$('.prompt').hidden=false;bounce($('.prompt'),1.04)},length+360)
+   later(()=>{reset();$('.prompt').hidden=false;bounce($('.prompt'),1.04)},length+360)
  },650)
 }
 async function press(){
@@ -1667,15 +1951,25 @@ $('#colors').onkeydown=e=>{
  }
 }
 let start
-cabinet.addEventListener('pointerdown',e=>{if(e.target!==key&&e.isPrimary)start=[e.clientX,e.clientY,e.pointerId]})
+function playOnScreen(){
+ if(phase!=='idle'||document.hidden)return
+ press()
+ release()
+ watchForBlocked(key)
+}
+screenTap.onclick=e=>{if(e.detail===0)playOnScreen()}
+cabinet.addEventListener('pointerdown',e=>{
+ if(e.target!==key&&e.isPrimary&&e.button===0)start=[e.clientX,e.clientY,e.pointerId,e.target===screenTap]
+})
 window.addEventListener('pointerup',e=>{
  if(start&&e.pointerId===start[2]){
-   const dx=e.clientX-start[0]
-   if(Math.abs(dx)>45&&Math.abs(dx)>2*Math.abs(e.clientY-start[1]))choose(index+(dx<0?1:-1))
+   const dx=e.clientX-start[0],dy=e.clientY-start[1],fromLCD=start[3]
    start=null
+   if(Math.abs(dx)>45&&Math.abs(dx)>2*Math.abs(dy))choose(index+(dx<0?1:-1))
+   else if(fromLCD&&Math.hypot(dx,dy)<12)playOnScreen()
  }
 })
-cabinet.addEventListener('pointercancel',()=>start=null)
+for(const event of ['pointercancel','blur','pagehide'])window.addEventListener(event,()=>start=null)
 cabinet.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||reduced.matches||phase!=='idle')return
  const b=cabinet.getBoundingClientRect()
@@ -1694,7 +1988,7 @@ for(const a of all('.brand'))a.onclick=()=>{bounce($('.brand'));if(phase==='idle
 const stages=[
  ['tags','People','Your people keyring on iPhone','Your people keyring on Apple Watch'],
  ['say','WristReplyIn','Mia talking to Sam from iPhone','Mia’s voice coming through on Sam’s Watch'],
- ['hear','WristOut','Sam’s voice coming through on Mia’s iPhone','Sam talking to Mia from Apple Watch']
+ ['BuzzSam','MiaBuzzed','Mia’s iPhone shows Buzz sent and the option to leave Sam a voice note.','Sam’s Watch shows Mia buzzed you, with Listen and Later.']
 ]
 const how=all('#steps details')
 for(const step of how){
@@ -1852,6 +2146,7 @@ async function paint(){
 for(const button of all('.make'))button.onclick=()=>{
  reset()
  mine.value=String(index);theirs.value=String(index===4?0:4)
+ if(button.classList.contains('prompt')&&$('#line').value===$('#line').defaultValue)$('#line').value='Emergency ice cream channel?'
  card.showModal();card.scrollTop=0;paint()
  move(postcard,[{transform:'perspective(750px) rotateX(46deg) rotate(-9deg) scale(.65)',opacity:0},{transform:'rotate(2deg) scale(1.03)',opacity:1,offset:.65},{transform:'none'}],{duration:460,easing:'ease-out'})
 }
@@ -1939,6 +2234,41 @@ function checkPress(){
  }
 }
 const watchPress=checkPress()
+// This preview has two distinct presses. No timer can answer for the kitchen.
+const home=$('#home'),homeKey=$('#home-key'),answerKey=$('#home-answer'),homeStatus=$('#home-step')
+const homeSteps={
+ idle:['Buzz','Buzz Kitchen',homeStatus.textContent],
+ ring:['Sent','Buzz sent','Mia buzzed the kitchen. Tap Answer on the kitchen screen. Nobody can hear you yet.'],
+ answer:['Again','Buzz again','Kitchen answered. Mia asks, “Fed the cat?” Someone in the kitchen replies, “Twice. He’s lying.”']
+}
+function homeScene(scene,focus=false){
+ const [label,action,status]=homeSteps[scene]
+ home.dataset.scene=scene
+ homeKey.firstElementChild.textContent=label
+ homeKey.setAttribute('aria-label',action)
+ homeKey.setAttribute('aria-disabled',String(scene==='ring'))
+ answerKey.hidden=scene!=='ring'
+ homeStatus.textContent=status
+ if(focus)(scene==='ring'?answerKey:homeKey).focus({preventScroll:true})
+}
+for(const control of [homeKey,answerKey])control.onkeydown=event=>{
+ if(event.repeat&&(event.key==='Enter'||event.key===' '))event.preventDefault()
+}
+homeKey.onclick=e=>{
+ if(home.dataset.scene==='ring')return
+ reset()
+ homeScene('ring',e.detail===0)
+ preview(chirp+'-incoming',.57)
+}
+answerKey.onclick=e=>{
+ if(home.dataset.scene!=='ring')return
+ reset()
+ homeScene('answer',e.detail===0)
+ preview(chirp+'-joined',.57)
+}
+home.addEventListener('keydown',e=>{if(e.key==='Escape')homeScene('idle',e.target===answerKey)})
+window.addEventListener('pagehide',()=>homeScene('idle'))
+
 document.documentElement.classList.add('enhanced')
 })();
 </script>
